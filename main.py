@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import Self
 
 
-@dataclass(kw_only=True)
+@dataclass(kw_only=True, order=True)
 class User:
     name: str
     email: str
@@ -25,6 +25,10 @@ def main() -> None:
     print("\n=== Creating users from emails ===")
     u3 = User.from_email("john@acme.com")
     print("u3:", u3)
+
+    print("\n=== Comparing users ===")
+    print("u1 < u2:", u1 < u2)
+    print("sorted:", sorted([u2, u1, u3]))
 
 
 if __name__ == "__main__":
