@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import Self
 
 
-@dataclass(kw_only=True, order=True)
+@dataclass(kw_only=True, order=True, frozen=True)
 class User:
     name: str
     email: str
@@ -29,6 +29,12 @@ def main() -> None:
     print("\n=== Comparing users ===")
     print("u1 < u2:", u1 < u2)
     print("sorted:", sorted([u2, u1, u3]))
+
+    print("\n=== Frozen dataclasses ===")
+    try:
+        u1.name = "Charlie"  # Assigment should fail
+    except Exception as e:
+        print("Attempting to reassing u1.name:", e)
 
 
 if __name__ == "__main__":
